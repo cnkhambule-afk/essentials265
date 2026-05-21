@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f8fafc;
+  --blush: #e2e8f0;
+  --lemon: #2f6d5b;
+  --mint: #1e293b;
+  --sage: #1e293b;
+  --olive: #0f172a;
+  --honey: #1b4d3a;
+  --berry: #2f6d5b;
+  --cocoa: #0f172a;
+  --ink: #0b1220;
+  --white: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--cream);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 15%, #3c6b56 0%, #345d4c 45%, #2e5143 100%);
+  color: #e5e7eb;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), "Times New Roman", serif;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: #cbd5e1;
+  }
+}
+
+.loading-screen {
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  color: #e5e7eb;
+}
+
+.flower-loader {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 46px;
+  background: linear-gradient(135deg, #1f4d3f 0%, #2f6d5b 45%, #3d7c68 100%);
+  border-radius: 18px 18px 18px 18px;
+  transform-origin: 50% 100%;
+  --rot: 0deg;
+  animation: bloom 1.8s ease-in-out infinite;
+}
+
+.petal:nth-child(1) {
+  --rot: 0deg;
+  animation-delay: 0s;
+}
+
+.petal:nth-child(2) {
+  --rot: 60deg;
+  animation-delay: 0.1s;
+}
+
+.petal:nth-child(3) {
+  --rot: 120deg;
+  animation-delay: 0.2s;
+}
+
+.petal:nth-child(4) {
+  --rot: 180deg;
+  animation-delay: 0.3s;
+}
+
+.petal:nth-child(5) {
+  --rot: 240deg;
+  animation-delay: 0.4s;
+}
+
+.petal:nth-child(6) {
+  --rot: 300deg;
+  animation-delay: 0.5s;
+}
+
+.flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: #1b4d3a;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(27, 77, 58, 0.4);
+}
+
+.loading-text {
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.metallic-gold {
+  background: linear-gradient(135deg, #1f4d3f 0%, #2f6d5b 45%, #3d7c68 100%);
+  color: #f8fafc;
+}
+
+@keyframes bloom {
+  0% {
+    transform: translate(-50%, -100%) scale(0.6) rotate(var(--rot));
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -100%) scale(1) rotate(var(--rot));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -100%) scale(0.7) rotate(var(--rot));
+    opacity: 0.8;
+  }
+}
